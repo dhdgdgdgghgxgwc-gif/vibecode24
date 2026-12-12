@@ -65,16 +65,9 @@ public final class ClickGuiScreen extends Screen {
         rounded(g, 502, 16, 82, 19, 5, 0xff53356b);
         rounded(g, 503, 17, 80, 17, 4, 0xff211b2a);
         g.text(font, styled("RIGHT SHIFT"), 511, 22, WHITE, false);
-        if (selected == 0) {
-            card(g, 130, 64, "Kill Aura", "Automatically attacks nearby targets", "Range", "CPS", "Target mode");
-            card(g, 361, 64, "Velocity", "Reduces or cancels knockback", "Mode", "Horizontal", "Vertical");
-            card(g, 130, 196, "Auto Clicker", "Automatically clicks at a set rate", "CPS", "Click mode", "Only on attack");
-            card(g, 361, 196, "Criticals", "Automatically performs critical hits", "Mode", "Delay", "Only on ground");
-        } else {
-            rounded(g, 130, 66, 454, 96, 8, 0xff292534);
-            g.text(font, styled("No modules yet"), 145, 85, WHITE, false);
-            g.text(font, styled("Modules will appear here when added."), 145, 105, MUTED, false);
-        }
+        rounded(g, 130, 66, 454, 96, 8, 0xff292534);
+        g.text(font, styled("No modules yet"), 145, 85, WHITE, false);
+        g.text(font, styled("Modules will appear here when added."), 145, 105, MUTED, false);
         g.pose().popMatrix();
         super.extractRenderState(g, mouseX, mouseY, delta);
     }
@@ -87,34 +80,11 @@ public final class ClickGuiScreen extends Screen {
         return selected == 0 ? "Combat modules and settings" : "Browse " + CATEGORIES[selected].toLowerCase(Locale.ROOT) + " modules";
     }
 
-    private void card(GuiGraphicsExtractor g, int x, int y, String title, String description, String one, String two, String three) {
-        int w = 223, h = 120;
-        rounded(g, x, y, w, h, 8, 0xff4b4355);
-        rounded(g, x + 1, y + 1, w - 2, h - 2, 7, 0xff272331);
-        rounded(g, x + 10, y + 10, 25, 25, 5, 0xff3a3045);
-        g.centeredText(font, styled("+"), x + 22, y + 18, 0xffb7a3cb);
-        g.text(font, styled(title), x + 43, y + 11, WHITE, false);
-        g.text(font, styled(description), x + 43, y + 24, MUTED, false);
-        rounded(g, x + w - 43, y + 12, 30, 14, 7, 0xff4b4253);
-        rounded(g, x + w - 41, y + 14, 10, 10, 5, 0xff9f94a8);
-        g.fill(x + 10, y + 44, x + w - 10, y + 45, 0xff3c3544);
-        g.text(font, styled(one), x + 13, y + 53, 0xffb8aebf, false);
-        g.text(font, styled(two), x + 13, y + 73, 0xffb8aebf, false);
-        g.text(font, styled(three), x + 13, y + 93, 0xffb8aebf, false);
-        for (int i = 0; i < 3; i++) {
-            int cy = y + 56 + i * 20;
-            rounded(g, x + 116, cy, 65, 3, 1, 0xff534b5f);
-            rounded(g, x + 116, cy, 24 + i * 9, 3, 1, 0xff80529d);
-            rounded(g, x + 136 + i * 9, cy - 2, 7, 7, 3, 0xffafa1b9);
-        }
-        g.text(font, styled("NOT AVAILABLE"), x + w - 82, y + 106, 0xffaa99b1, false);
-    }
-
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         layout();
         double x = (event.x() - left) / scale, y = (event.y() - top) / scale;
-        if (event.button() == 0 && x >= 8 && x < 104 && y >= 54) {
+        if (event.button() == 1 && x >= 8 && x < 104 && y >= 54) {
             int row = (int) (y - 54) / 36;
             if (row < CATEGORIES.length && (int) (y - 54) % 36 < 29) { selected = row; return true; }
         }
