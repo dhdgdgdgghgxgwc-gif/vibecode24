@@ -9,6 +9,7 @@ import net.minecraft.world.phys.Vec3;
 /** Client-side movement options. Servers may enforce their own movement rules. */
 public final class Modules {
     public enum Module {
+        HUD("Hud", 2, "Show client overlay"),
         AUTO_SPRINT("AutoSprint", 1, "Sprint when moving forward"),
         NO_SLOW("NoSlow", 1, "Keep movement speed while using items"),
         FLIGHT("Flight", 1, "Fly with jump and sneak"),

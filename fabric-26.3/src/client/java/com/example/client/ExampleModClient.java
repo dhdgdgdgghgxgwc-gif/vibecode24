@@ -12,6 +12,7 @@ public class ExampleModClient implements ClientModInitializer {
         KeyMapping openMenu = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.modid.clickgui", InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT,
                 KeyMapping.Category.MISC));
+        ClientHud.register(openMenu);
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             Modules.tick(client);
             while (openMenu.consumeClick()) {
