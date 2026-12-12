@@ -65,9 +65,23 @@ public final class ClickGuiScreen extends Screen {
         rounded(g, 502, 16, 82, 19, 5, 0xff53356b);
         rounded(g, 503, 17, 80, 17, 4, 0xff211b2a);
         g.text(font, styled("RIGHT SHIFT"), 511, 22, WHITE, false);
-        rounded(g, 130, 66, 454, 96, 8, 0xff292534);
-        g.text(font, styled("No modules yet"), 145, 85, WHITE, false);
-        g.text(font, styled("Modules will appear here when added."), 145, 105, MUTED, false);
+        int count = 0;
+        for (Modules.Module module : Modules.Module.values()) {
+            if (module.category != selected) continue;
+            int x = 130 + (count % 2) * 231, y = 66 + (count / 2) * 82;
+            rounded(g, x, y, 223, 72, 8, 0xff4b4355);
+            rounded(g, x + 1, y + 1, 221, 70, 7, 0xff292534);
+            g.text(font, styled(module.label), x + 13, y + 14, WHITE, false);
+            g.text(font, styled(module.description), x + 13, y + 39, MUTED, false);
+            rounded(g, x + 180, y + 12, 30, 14, 7, module.enabled ? PURPLE : 0xff514959);
+            rounded(g, x + (module.enabled ? 198 : 182), y + 14, 10, 10, 5, WHITE);
+            count++;
+        }
+        if (count == 0) {
+            rounded(g, 130, 66, 454, 96, 8, 0xff292534);
+            g.text(font, styled("No modules yet"), 145, 85, WHITE, false);
+            g.text(font, styled("Modules will appear here when added."), 145, 105, MUTED, false);
+        }
         g.pose().popMatrix();
         super.extractRenderState(g, mouseX, mouseY, delta);
     }
@@ -87,6 +101,18 @@ public final class ClickGuiScreen extends Screen {
         if (event.button() == 1 && x >= 8 && x < 104 && y >= 54) {
             int row = (int) (y - 54) / 36;
             if (row < CATEGORIES.length && (int) (y - 54) % 36 < 29) { selected = row; return true; }
+        }
+        if (event.button() == 1) {
+            int count = 0;
+            for (Modules.Module module : Modules.Module.values()) {
+                if (module.category != selected) continue;
+                int cardX = 130 + (count % 2) * 231, cardY = 66 + (count / 2) * 82;
+                if (x >= cardX && x < cardX + 223 && y >= cardY && y < cardY + 72) {
+                    module.enabled = !module.enabled;
+                    return true;
+                }
+                count++;
+            }
         }
         return super.mouseClicked(event, doubleClick);
     }

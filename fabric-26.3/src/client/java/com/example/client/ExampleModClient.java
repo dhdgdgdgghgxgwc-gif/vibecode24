@@ -13,6 +13,7 @@ public class ExampleModClient implements ClientModInitializer {
                 "key.modid.clickgui", InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT,
                 KeyMapping.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            Modules.tick(client);
             while (openMenu.consumeClick()) {
                 if (client.player != null && client.canInterruptScreen()) client.setScreenAndShow(new ClickGuiScreen());
             }
