@@ -6,6 +6,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.resources.Identifier;
 import java.util.Locale;
 
 public final class ClickGuiScreen extends Screen {
@@ -14,6 +16,7 @@ public final class ClickGuiScreen extends Screen {
     private int selected;
     private float scale, left, top;
     private static final int W = 600, H = 340, SIDEBAR = 112;
+    private static final FontDescription FONT = new FontDescription.Resource(Identifier.fromNamespaceAndPath("modid", "clickgui"));
     private static final int WHITE = 0xfff6f3fa, MUTED = 0xffa99db8, PURPLE = 0xffaa50fa;
 
     public ClickGuiScreen() { super(Component.literal("ClickGUI")); }
@@ -45,7 +48,7 @@ public final class ClickGuiScreen extends Screen {
         rounded(g, 1, 1, W - 2, H - 2, 12, 0xf21d1b29);
         rounded(g, 1, 1, SIDEBAR + 8, H - 2, 12, 0xff211b2b);
         g.fill(SIDEBAR, 1, SIDEBAR + 1, H - 1, 0xff39303f);
-        g.centeredText(font, "✦", 56, 18, 0xffc17cff);
+        g.centeredText(font, styled("✦"), 56, 18, 0xffc17cff);
         g.fill(14, 40, 98, 41, 0xff3b3242);
         for (int i = 0; i < CATEGORIES.length; i++) {
             int y = 54 + i * 36;
@@ -53,15 +56,15 @@ public final class ClickGuiScreen extends Screen {
                 rounded(g, 8, y, 96, 29, 7, 0xff3b2b4e);
                 g.fill(8, y + 6, 10, y + 23, PURPLE);
             }
-            g.text(font, ICONS[i], 19, y + 10, selected == i ? 0xffdcbcff : MUTED, false);
-            g.text(font, CATEGORIES[i], 34, y + 10, selected == i ? WHITE : 0xffc7bed2, false);
+            g.text(font, styled(ICONS[i]), 19, y + 10, selected == i ? 0xffdcbcff : MUTED, false);
+            g.text(font, styled(CATEGORIES[i]), 34, y + 10, selected == i ? WHITE : 0xffc7bed2, false);
         }
-        g.text(font, CATEGORIES[selected].toUpperCase(Locale.ROOT), 130, 20, WHITE, false);
-        g.text(font, subtitle(), 130, 35, MUTED, false);
+        g.text(font, styled(CATEGORIES[selected].toUpperCase(Locale.ROOT)), 130, 20, WHITE, false);
+        g.text(font, styled(subtitle()), 130, 35, MUTED, false);
         rounded(g, 130, 49, 32, 3, 1, PURPLE);
         rounded(g, 502, 16, 82, 19, 5, 0xff53356b);
         rounded(g, 503, 17, 80, 17, 4, 0xff211b2a);
-        g.text(font, "RIGHT SHIFT", 511, 22, WHITE, false);
+        g.text(font, styled("RIGHT SHIFT"), 511, 22, WHITE, false);
         if (selected == 0) {
             card(g, 130, 64, "Kill Aura", "Automatically attacks nearby targets", "Range", "CPS", "Target mode");
             card(g, 361, 64, "Velocity", "Reduces or cancels knockback", "Mode", "Horizontal", "Vertical");
@@ -69,11 +72,15 @@ public final class ClickGuiScreen extends Screen {
             card(g, 361, 196, "Criticals", "Automatically performs critical hits", "Mode", "Delay", "Only on ground");
         } else {
             rounded(g, 130, 66, 454, 96, 8, 0xff292534);
-            g.text(font, "No modules yet", 145, 85, WHITE, false);
-            g.text(font, "Modules will appear here when added.", 145, 105, MUTED, false);
+            g.text(font, styled("No modules yet"), 145, 85, WHITE, false);
+            g.text(font, styled("Modules will appear here when added."), 145, 105, MUTED, false);
         }
         g.pose().popMatrix();
         super.extractRenderState(g, mouseX, mouseY, delta);
+    }
+
+    private static Component styled(String text) {
+        return Component.literal(text).withStyle(style -> style.withFont(FONT));
     }
 
     private String subtitle() {
@@ -85,22 +92,22 @@ public final class ClickGuiScreen extends Screen {
         rounded(g, x, y, w, h, 8, 0xff4b4355);
         rounded(g, x + 1, y + 1, w - 2, h - 2, 7, 0xff272331);
         rounded(g, x + 10, y + 10, 25, 25, 5, 0xff3a3045);
-        g.centeredText(font, "+", x + 22, y + 18, 0xffb7a3cb);
-        g.text(font, title, x + 43, y + 11, WHITE, false);
-        g.text(font, description, x + 43, y + 24, MUTED, false);
+        g.centeredText(font, styled("+"), x + 22, y + 18, 0xffb7a3cb);
+        g.text(font, styled(title), x + 43, y + 11, WHITE, false);
+        g.text(font, styled(description), x + 43, y + 24, MUTED, false);
         rounded(g, x + w - 43, y + 12, 30, 14, 7, 0xff4b4253);
         rounded(g, x + w - 41, y + 14, 10, 10, 5, 0xff9f94a8);
         g.fill(x + 10, y + 44, x + w - 10, y + 45, 0xff3c3544);
-        g.text(font, one, x + 13, y + 53, 0xffb8aebf, false);
-        g.text(font, two, x + 13, y + 73, 0xffb8aebf, false);
-        g.text(font, three, x + 13, y + 93, 0xffb8aebf, false);
+        g.text(font, styled(one), x + 13, y + 53, 0xffb8aebf, false);
+        g.text(font, styled(two), x + 13, y + 73, 0xffb8aebf, false);
+        g.text(font, styled(three), x + 13, y + 93, 0xffb8aebf, false);
         for (int i = 0; i < 3; i++) {
             int cy = y + 56 + i * 20;
             rounded(g, x + 116, cy, 65, 3, 1, 0xff534b5f);
             rounded(g, x + 116, cy, 24 + i * 9, 3, 1, 0xff80529d);
             rounded(g, x + 136 + i * 9, cy - 2, 7, 7, 3, 0xffafa1b9);
         }
-        g.text(font, "NOT AVAILABLE", x + w - 82, y + 106, 0xffaa99b1, false);
+        g.text(font, styled("NOT AVAILABLE"), x + w - 82, y + 106, 0xffaa99b1, false);
     }
 
     @Override
